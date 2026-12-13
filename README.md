@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# Gestion Pharmacie
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application web de gestion de pharmacie : patients, médicaments, fournisseurs, ventes, livraisons, stock et statistiques.
 
-## Available Scripts
+## Structure du projet
 
-In the project directory, you can run:
+```
+gestion-pharmacie/
+├── src/            # Frontend React (Create React App)
+├── public/
+├── backend/        # API Laravel 13 + Sanctum + MySQL
+└── package.json
+```
 
-### `npm start`
+## Prérequis
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js 18+
+- PHP 8.2+ avec `pdo_mysql`
+- Composer
+- MySQL en local
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Base de données
 
-### `npm test`
+```bash
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS gestion_pharmacie CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Lancer le backend
 
-### `npm run build`
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan serve --host=127.0.0.1 --port=8002
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+L'API répond sur `http://127.0.0.1:8002/api`. Les comptes de démonstration sont créés par `backend/database/seeders/DatabaseSeeder.php`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Lancer le frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+PORT=3001 npm start
+```
 
-### `npm run eject`
+L'application s'ouvre sur `http://localhost:3001` (le port 3000 passe par `npm start` seul).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Configuration
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Le frontend lit l'URL de l'API dans `.env` :
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+REACT_APP_API_URL=http://localhost:8002/api
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Le backend autorise les origines `http://localhost:3000` et `http://localhost:3001` (`backend/config/cors.php`).
