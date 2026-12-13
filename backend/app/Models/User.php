@@ -54,4 +54,9 @@ class User extends Authenticatable
     {
         return $this->role === 'pharmacien';
     }
+
+    public function ventes()
+    {
+        return $this->hasMany(Vente::class);
+    }
 }
