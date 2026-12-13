@@ -4,6 +4,7 @@ import {
   createAssistant,
   updateAssistant,
   setAssistantActive,
+  deleteAssistant,
 } from "../services/assistantService.js";
 
 const EMPTY_FORM = { id: null, name: "", email: "", password: "" };
@@ -55,9 +56,26 @@ export default function Assistants() {
 
   async function toggleActive(assistant) {
     if (assistant.is_active && !window.confirm(`Désactiver le compte de ${assistant.name} ?`)) return;
-    await setAssistantActive(assistant.id, !assistant.is_active);
-    if (form.id === assistant.id) setForm(EMPTY_FORM);
-    await refresh();
+    setError("");
+    try {
+      await setAssistantActive(assistant.id, !assistant.is_active);
+      if (form.id === assistant.id) setForm(EMPTY_FORM);
+      await refresh();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function handleDelete(assistant) {
+    if (!window.confirm(`Supprimer définitivement le compte de ${assistant.name} ?`)) return;
+    setError("");
+    try {
+      await deleteAssistant(assistant.id);
+      if (form.id === assistant.id) setForm(EMPTY_FORM);
+      await refresh();
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -96,6 +114,8 @@ export default function Assistants() {
                     <button className={a.is_active ? "link-btn danger" : "link-btn"} onClick={() => toggleActive(a)}>
                       {a.is_active ? "Désactiver" : "Réactiver"}
                     </button>
+                    <span aria-hidden="true">·</span>
+                    <button className="link-btn danger" onClick={() => handleDelete(a)}>Supprimer</button>
                   </td>
                 </tr>
               ))}

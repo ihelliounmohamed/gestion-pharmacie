@@ -37,7 +37,6 @@ export default function Login() {
             Pas encore de compte ? <Link to="/register">Créer un compte pharmacien</Link>
           </p>
           <p className="small muted">Les comptes assistants sont créés par le pharmacien.</p>
-          <p className="small muted">Test : pharmacien@pharma.ma ou sara@pharma.ma — mot de passe 123456</p>
         </>
       }
     >
