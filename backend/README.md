@@ -1,6 +1,6 @@
 # Gestion Pharmacie — Laravel API
 
-Back-end API for the `gestion-pharmacie-front` React app (Laravel 13 + Sanctum + MySQL).
+Back-end API for the `frontend` React app (Laravel 13 + Sanctum + MySQL).
 
 ## Requirements
 
@@ -72,7 +72,7 @@ Pharmacien only:
 
 ## Front-end
 
-In `gestion-pharmacie-front`, set the API URL (already done in `.env`):
+In `frontend/.env`, set the API URL (already present)::
 
 ```
 REACT_APP_API_URL=http://localhost:8002/api

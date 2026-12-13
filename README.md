@@ -6,10 +6,11 @@ Application web de gestion de pharmacie : patients, médicaments, fournisseurs, 
 
 ```
 gestion-pharmacie/
-├── src/            # Frontend React (Create React App)
-├── public/
-├── backend/        # API Laravel 13 + Sanctum + MySQL
-└── package.json
+├── frontend/       # Application React (Create React App)
+│   ├── src/
+│   ├── public/
+│   └── package.json
+└── backend/        # API Laravel 13 + Sanctum + MySQL
 ```
 
 ## Prérequis
@@ -41,6 +42,7 @@ L'API répond sur `http://127.0.0.1:8002/api`. Les comptes de démonstration son
 ## Lancer le frontend
 
 ```bash
+cd frontend
 npm install
 PORT=3001 npm start
 ```
@@ -49,7 +51,7 @@ L'application s'ouvre sur `http://localhost:3001` (le port 3000 passe par `npm s
 
 ## Configuration
 
-Le frontend lit l'URL de l'API dans `.env` :
+Le frontend lit l'URL de l'API dans `frontend/.env` :
 
 ```
 REACT_APP_API_URL=http://localhost:8002/api
